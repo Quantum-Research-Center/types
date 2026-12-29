@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Type theories — Type theory atlas</title><meta name="description" content="A type theory is a formal system in which every term carries a type, and the rules for forming terms double as rules of logic. Each branch of this map collects one family of results: the metatheory of simple types, polymorphism and dependent types, univalent foundations, the decidability of inference and checking, categorical and proof-theoretic semantics, resource-sensitive and modal systems, and the type systems of real programming languages.">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<script>try{const t=localStorage.getItem('tt-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/map.css"><link rel="stylesheet" href="../assets/guide.css"><script defer src="../assets/guide.js"></script><script defer src="../assets/mathjax/tex-svg.js"></script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="brand" href="../index.html"><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="9" class="b-ring"/><path d="M-3.5-5V5M-3.5 0H5" class="b-slash"/></svg><span>Type theory atlas</span></a>
+<nav class="nav" aria-label="Site"><a href="../index.html">Map</a><a href="../theorems/index.html">Theorems</a></nav>
+<button id="theme" type="button" aria-label="Toggle colour theme">◐</button></header>
+<main id="main" tabindex="-1" class="guide"><header class="guide-hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <a class="back" href="../index.html#types"><span aria-hidden="true">←</span> Frontier map</a>
+      <p class="kicker">A beginner’s introduction</p>
+      <h1>Type theories</h1>
+      <p>Every value has a kind: a number, a truth value, a list, a function. Type theory takes that everyday idea seriously, and it turns out to be strong enough to catch bugs before a program runs, and to check mathematical proofs line by line.</p>
+      <p class="hero-meta">About 15 minutes · no background needed beyond school algebra · examples in Lean 4</p>
+    </div>
+    <figure class="type-boxes">
+      <svg viewBox="0 0 460 330" role="img" aria-labelledby="boxes-title boxes-desc">
+        <title id="boxes-title">Types as boxes of values</title>
+        <desc id="boxes-desc">A box labelled ℕ holds the numbers 0, 1, 2, 3. A box labelled Bool holds true and false. A function isEven of type ℕ → Bool takes 4 from the first box to true in the second.</desc>
+        <defs>
+          <linearGradient id="tb-a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--accent)" stop-opacity=".16"/><stop offset="1" stop-color="var(--accent)" stop-opacity=".05"/></linearGradient>
+          <linearGradient id="tb-b" x1="0" y1="0" x2="1" y2="1"><stop stop-color="var(--s-established)" stop-opacity=".18"/><stop offset="1" stop-color="var(--s-established)" stop-opacity=".05"/></linearGradient>
+          <marker id="tb-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--accent-2)"/></marker>
+        </defs>
+        <g class="box">
+          <rect x="18" y="56" width="150" height="214" rx="22" fill="url(#tb-a)" stroke="var(--accent)" stroke-opacity=".45"/>
+          <text x="93" y="40" text-anchor="middle" class="box-label">ℕ</text>
+          <g class="val" fill="var(--card)" stroke="var(--accent)" stroke-opacity=".5">
+            <rect x="44" y="80" width="98" height="30" rx="15"/><rect x="44" y="120" width="98" height="30" rx="15"/>
+            <rect x="44" y="160" width="98" height="30" rx="15" class="hot"/><rect x="44" y="200" width="98" height="30" rx="15"/>
+          </g>
+          <g class="val-text" text-anchor="middle"><text x="93" y="100">0</text><text x="93" y="140">1</text><text x="93" y="180">4</text><text x="93" y="220">7</text></g>
+          <text x="93" y="256" text-anchor="middle" class="dots">…</text>
+        </g>
+        <g class="box">
+          <rect x="292" y="96" width="150" height="134" rx="22" fill="url(#tb-b)" stroke="var(--s-established)" stroke-opacity=".5"/>
+          <text x="367" y="80" text-anchor="middle" class="box-label">Bool</text>
+          <g class="val" fill="var(--card)" stroke="var(--s-established)" stroke-opacity=".55">
+            <rect x="318" y="120" width="98" height="30" rx="15" class="hot2"/><rect x="318" y="170" width="98" height="30" rx="15"/>
+          </g>
+          <g class="val-text" text-anchor="middle"><text x="367" y="140">true</text><text x="367" y="190">false</text></g>
+        </g>
+        <path d="M146 175C210 175 236 135 312 135" fill="none" stroke="var(--accent-2)" stroke-width="2.4" stroke-dasharray="6 5" marker-end="url(#tb-arrow)" class="flow"/>
+        <g transform="translate(230 290)" text-anchor="middle">
+          <rect x="-96" y="-22" width="192" height="36" rx="12" fill="var(--card)" stroke="var(--line-strong)"/>
+          <text class="fn" y="2">isEven : ℕ → Bool</text>
+        </g>
+      </svg>
+      <figcaption>A type is a collection of values; a function type says where a function may start and where it lands.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<div class="guide-body">
+  <nav class="contents" aria-label="On this page">
+    <h2>On this page</h2>
+    <ol>
+      <li><a href="#what">What is a type?</a></li>
+      <li><a href="#functions">Functions and the arrow</a></li>
+      <li><a href="#checking">Checking a program, step by step</a></li>
+      <li><a href="#polymorphism">One function, many types</a></li>
+      <li><a href="#curry-howard">Propositions are types</a></li>
+      <li><a href="#dependent">Types that depend on values</a></li>
+      <li><a href="#why">Why it matters</a></li>
+      <li><a href="#frontier">Where the hard questions are</a></li>
+      <li><a href="#quiz">Try it yourself</a></li>
+      <li><a href="#branches">Explore the map</a></li>
+      <li><a href="#reading">Further reading</a></li>
+    </ol>
+  </nav>
+
+  <article class="guide-article">
+    <section id="what">
+      <h2>What is a type?</h2>
+      <p>In everyday arithmetic we never add a number to the word “blue”. We sort things into kinds before we combine them. A <dfn>type</dfn> is such a kind, and a <dfn>term</dfn> is a thing of that kind. We write the claim “the term <i>a</i> has type <i>A</i>” as</p>
+      <div class="equation">\[ a : A \]</div>
+      <p>and read the colon as “has type” or “is a”. Here are a few such claims, called <dfn>typing judgements</dfn>:</p>
+      <pre><code><span class="c">-- Each line asks Lean to report the type of a term.</span>
+#check 3          <span class="c">-- 3 : Nat          (a natural number)</span>
+#check true       <span class="c">-- true : Bool      (a truth value)</span>
+#check "hello"    <span class="c">-- "hello" : String</span>
+#check [1, 2, 3]  <span class="c">-- [1, 2, 3] : List Nat</span></code></pre>
+      <p>The point of types is what they rule out. A type checker reads the program <em>before</em> running it and refuses combinations that make no sense:</p>
+      <pre><code>#eval 3 + 4       <span class="c">-- 7</span>
+#eval 3 + true    <span class="err">-- rejected: there is no way to add a Nat and a Bool</span></code></pre>
+      <aside class="callout">
+        <b>The key idea.</b> A type is a promise about every value a piece of code can produce. Because the promise is checked in advance, a whole class of mistakes can never happen when the program runs. Robin Milner’s slogan for this is “well-typed programs don’t go wrong” (see <a href="type-soundness.html">type soundness</a>).
+      </aside>
+    </section>
+
+    <section id="functions">
+      <h2>Functions and the arrow</h2>
+      <p>A function turns inputs of one type into outputs of another. The type of a function from <i>A</i> to <i>B</i> is written with an arrow, \(A \to B\). For example:</p>
+      <pre><code>def isEven (n : Nat) : Bool := n % 2 == 0
+
+#check isEven      <span class="c">-- isEven : Nat → Bool</span>
+#check isEven 4    <span class="c">-- isEven 4 : Bool</span>
+#eval  isEven 4    <span class="c">-- true</span></code></pre>
+      <p>Type theory writes its rules as fractions. Above the line are the facts you need; below the line is what you may conclude. The rule for <em>applying</em> a function is:</p>
+      <div class="equation rule">\[ \frac{f : A \to B \qquad a : A}{f\;a : B}\;(\textsf{app}) \]</div>
+      <p>In words: if \(f\) turns \(A\)s into \(B\)s and \(a\) is an \(A\), then \(f\,a\) is a \(B\). With \(f = \mathsf{isEven}\), \(A = \mathbb{N}\), \(B = \mathsf{Bool}\) and \(a = 4\), the rule tells us \(\mathsf{isEven}\;4 : \mathsf{Bool}\). If we tried \(\mathsf{isEven}\;\mathsf{true}\), the second premise would need \(\mathsf{true} : \mathbb{N}\), which is false, so the program is rejected.</p>
+      <p>To <em>build</em> a function we name its input and describe the output. The notation \(\lambda x.\,t\) (“lambda x, t”) means “the function that sends \(x\) to \(t\)”; in Lean it is written <code>fun x => t</code>. Its rule needs one new ingredient, a <dfn>context</dfn> \(\Gamma\) that lists the variables currently in scope with their types:</p>
+      <div class="equation rule">\[ \frac{\Gamma,\; x : A \;\vdash\; t : B}{\Gamma \;\vdash\; \lambda x.\,t \;:\; A \to B}\;(\textsf{lam}) \]</div>
+      <p>The symbol \(\vdash\) (a “turnstile”) separates the assumptions on its left from the conclusion on its right. The rule says: if, assuming \(x\) is an \(A\), you can show \(t\) is a \(B\), then \(\lambda x.\,t\) is a function from \(A\) to \(B\). Two more rules complete this little system: a variable has the type its context gives it, and literals like \(4\) and \(\mathsf{true}\) have their obvious types.</p>
+      <div class="equation rule">\[ \frac{x : A \text{ is in } \Gamma}{\Gamma \vdash x : A}\;(\textsf{var}) \]</div>
+      <p>These few rules are the <dfn>simply typed λ-calculus</dfn>, the starting point of every type theory on the map.</p>
+    </section>
+
+    <section id="checking">
+      <h2>Checking a program, step by step</h2>
+      <p>Let’s check that this small program has type \(\mathbb{N} \to \mathsf{Bool}\):</p>
+      <pre><code>fun x => isEven (x + 1)      <span class="c">-- claimed type: Nat → Bool</span></code></pre>
+      <p>A type checker works from the outside in. Each step uses one rule and leaves smaller goals behind.</p>
+      <ol class="steps">
+        <li><b>Goal:</b> \(\vdash \lambda x.\,\mathsf{isEven}\,(x + 1) : \mathbb{N} \to \mathsf{Bool}\). The term is a λ, so use <span class="tag">lam</span>. The new goal adds \(x : \mathbb{N}\) to the context.</li>
+        <li><b>Goal:</b> \(x : \mathbb{N} \vdash \mathsf{isEven}\,(x+1) : \mathsf{Bool}\). This is an application, so use <span class="tag">app</span> with \(f = \mathsf{isEven}\). We know \(\mathsf{isEven} : \mathbb{N} \to \mathsf{Bool}\), so it remains to show the argument is a natural number.</li>
+        <li><b>Goal:</b> \(x : \mathbb{N} \vdash x + 1 : \mathbb{N}\). Addition has type \(\mathbb{N} \to \mathbb{N} \to \mathbb{N}\), so by <span class="tag">app</span> twice we need \(x : \mathbb{N}\) and \(1 : \mathbb{N}\).</li>
+        <li><b>Goal:</b> \(x : \mathbb{N} \vdash x : \mathbb{N}\). The context says so: <span class="tag">var</span>. And \(1 : \mathbb{N}\) is a literal. No goals remain, so the program is well typed.</li>
+      </ol>
+      <p>Stacking the steps gives a <dfn>derivation tree</dfn>, the proof that the program is well typed:</p>
+      <div class="equation rule wide">\[
+        \dfrac{\dfrac{\mathsf{isEven} : \mathbb{N}\to\mathsf{Bool} \qquad \dfrac{\dfrac{}{x : \mathbb{N} \vdash x : \mathbb{N}}\,(\textsf{var}) \quad 1 : \mathbb{N}}{x : \mathbb{N} \vdash x + 1 : \mathbb{N}}\,(\textsf{app})}{x : \mathbb{N} \vdash \mathsf{isEven}\,(x+1) : \mathsf{Bool}}\,(\textsf{app})}{\vdash \lambda x.\,\mathsf{isEven}\,(x+1) : \mathbb{N} \to \mathsf{Bool}}\,(\textsf{lam})
+      \]</div>
+      <aside class="callout">
+        <b>Running is different from checking.</b> Checking happens once, before running, and never looks at actual inputs. Running replaces \(x\) by a value and simplifies: \((\lambda x.\,\mathsf{isEven}\,(x+1))\;3 \;\leadsto\; \mathsf{isEven}\,4 \;\leadsto\; \mathsf{true}\). This simplification is called <dfn>β-reduction</dfn>. In the simply typed λ-calculus it always stops (see <a href="sn-stlc.html">strong normalization</a>), so every well-typed program in it finishes.
+      </aside>
+    </section>
+
+    <section id="polymorphism">
+      <h2>One function, many types</h2>
+      <p>Some functions don’t care what they are given. The identity function returns its input unchanged, whether that input is a number, a string or a list. Rather than write one identity for each type, we let the type itself be a parameter:</p>
+      <pre><code>def id' {α : Type} (x : α) : α := x
+
+#check @id'          <span class="c">-- @id' : {α : Type} → α → α</span>
+#eval  id' 5         <span class="c">-- 5</span>
+#eval  id' "five"    <span class="c">-- "five"</span></code></pre>
+      <p>In logic notation this type is \(\forall \alpha.\; \alpha \to \alpha\): “for every type \(\alpha\), a function from \(\alpha\) to \(\alpha\)”. This is <dfn>polymorphism</dfn>, and the system that adds it to simple types is <a href="sn-system-f.html">System F</a>.</p>
+      <p>Polymorphic types say a surprising amount. A function of type \(\forall \alpha.\, \alpha \to \alpha\) knows nothing about \(\alpha\), so it cannot inspect, change or invent a value of it; the only thing it can do is return its input. Results like this, read off from the type alone, are called <a href="parametricity.html">free theorems</a>.</p>
+    </section>
+
+    <section id="curry-howard">
+      <h2>Propositions are types</h2>
+      <p>Here is the idea that makes type theory a foundation for mathematics. Read a type as a <em>statement</em>, and a term of that type as a <em>proof</em> of the statement. This is the <a href="curry-howard.html">Curry–Howard correspondence</a>:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Logic</th><th>Types</th><th>A proof is…</th></tr></thead>
+          <tbody>
+            <tr><td>\(P\) implies \(Q\)</td><td>\(P \to Q\)</td><td>a function turning proofs of \(P\) into proofs of \(Q\)</td></tr>
+            <tr><td>\(P\) and \(Q\)</td><td>\(P \times Q\)</td><td>a pair: a proof of \(P\) and a proof of \(Q\)</td></tr>
+            <tr><td>\(P\) or \(Q\)</td><td>\(P + Q\)</td><td>a proof of one side, tagged with which side</td></tr>
+            <tr><td>true</td><td>\(\mathbf{1}\) (unit)</td><td>the trivial value</td></tr>
+            <tr><td>false</td><td>\(\mathbf{0}\) (empty)</td><td>impossible: the empty type has no values</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Take the statement “if \(P\) and \(Q\), then \(Q\) and \(P\)”. As a type it is \(P \times Q \to Q \times P\). Proving it means writing a program of that type, and the program is obvious: take the pair apart and put it back the other way round.</p>
+      <pre><code><span class="c">-- As a program on data:</span>
+def swap : α × β → β × α
+  | (a, b) => (b, a)
+
+<span class="c">-- The same program, read as a proof about propositions:</span>
+theorem and_swap (P Q : Prop) : P ∧ Q → Q ∧ P :=
+  fun ⟨hp, hq⟩ => ⟨hq, hp⟩</code></pre>
+      <p>Lean accepts <code>and_swap</code> for the same reason it accepts <code>swap</code>: the term has the stated type. Checking a proof is just type checking. Simplifying a proof by removing detours corresponds to running the program.</p>
+      <aside class="callout">
+        <b>Why “false” must be empty.</b> If some program had the empty type, it would prove a falsehood, and from a falsehood anything follows. A type theory is <dfn>consistent</dfn> when the empty type has no closed inhabitant. Several entries on the map are exactly about this, such as <a href="coc-consistent.html">the consistency of the Calculus of Constructions</a>, and <a href="type-in-type.html">Girard’s paradox</a>, which shows how a careless rule breaks it.
+      </aside>
+    </section>
+
+    <section id="dependent">
+      <h2>Types that depend on values</h2>
+      <p>So far types and values have lived apart. In <dfn>dependent type theory</dfn>, a type may mention a value. Think of “list of exactly \(n\) numbers”: for each number \(n\) there is a different type.</p>
+      <pre><code>inductive Vec (α : Type) : Nat → Type where
+  | nil  : Vec α 0
+  | cons : α → Vec α n → Vec α (n + 1)
+
+<span class="c">-- `head` only accepts vectors of length n + 1, which are never empty.</span>
+def head : Vec α (n + 1) → α
+  | .cons a _ => a</code></pre>
+      <p>There is no case for the empty vector, and none is needed: the type \(\mathsf{Vec}\;\alpha\;(n+1)\) already guarantees there is a first element. The familiar runtime error “head of empty list” cannot happen, and the checker can see why.</p>
+      <p>Dependent types also complete the correspondence with logic. “For every \(n\), …” becomes a <dfn>Π-type</dfn>, a function whose result type depends on its input, and “there exists \(n\) such that …” becomes a <dfn>Σ-type</dfn>, a pair whose second part depends on its first. Equality is a type too: \(a = b\) is the type of proofs that \(a\) equals \(b\).</p>
+      <div class="equation">\[ \forall n.\, P(n) \;\leftrightarrow\; \Pi_{(n : \mathbb{N})}\, P(n) \qquad\qquad \exists n.\, P(n) \;\leftrightarrow\; \Sigma_{(n : \mathbb{N})}\, P(n) \]</div>
+      <pre><code>example : 2 + 2 = 4 := rfl          <span class="c">-- both sides compute to 4, so "reflexivity" proves it</span>
+
+theorem add_zero' (n : Nat) : n + 0 = n := rfl
+<span class="c">-- a Π-type: one proof for every n</span></code></pre>
+      <p>Martin-Löf type theory and the Calculus of Inductive Constructions, the systems behind Agda, Lean and Rocq (formerly Coq), are dependent type theories. <a href="dependent.html">Their branch of the map</a> covers what is known about them. Going further, <a href="univalent.html">homotopy type theory</a> reads equality proofs as paths between points in a space.</p>
+    </section>
+
+    <section id="why">
+      <h2>Why it matters</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Safer software</h3>
+          <p>Type systems in languages such as Haskell, OCaml, Rust, Scala and TypeScript catch errors at compile time. Formal soundness proofs, like <a href="rustbelt.html">RustBelt</a> for a core of Rust, say exactly which errors are ruled out.</p>
+        </div>
+        <div class="card">
+          <h3>Checked mathematics</h3>
+          <p>Because proofs are programs, a computer can check every step. Proof assistants based on type theory have verified the four colour theorem and the Feit–Thompson theorem, and are used for current research mathematics.</p>
+        </div>
+        <div class="card">
+          <h3>A new foundation</h3>
+          <p>Type theory is an alternative to set theory as a basis for mathematics, in which constructions and proofs are the same kind of thing. Univalent foundations add a direct way to reason about shapes and symmetry.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="frontier">
+      <h2>Where the hard questions are</h2>
+      <p>Designing a type theory means balancing what it can express against what can be guaranteed about it. The map tracks the results on this frontier. Some questions to keep in mind as you explore:</p>
+      <ul class="questions">
+        <li><b>Does every program finish?</b> Normalization makes type checking decidable and logic consistent. It is proved for <a href="sn-coc.html">the Calculus of Constructions</a>, but for <a href="cic-sn.html">the full theory implemented in Rocq</a> it is only partly settled.</li>
+        <li><b>Can the computer find the types for us?</b> Yes for ML-style languages via <a href="hindley-milner.html">Hindley–Milner</a>, no for full <a href="f-typability.html">System F</a>.</li>
+        <li><b>Which rules are safe?</b> A type of all types sounds harmless but is <a href="type-in-type.html">inconsistent</a>. Univalence is <a href="univalence-consistent.html">consistent</a> and can even <a href="cubical-univalence.html">compute</a>.</li>
+        <li><b>What is still open?</b> Questions such as <a href="semisimplicial.html">semi-simplicial types</a> and <a href="mell.html">the decidability of MELL</a> remain unresolved.</li>
+      </ul>
+    </section>
+
+    <section id="quiz">
+      <h2>Try it yourself</h2>
+      <p>Work out each answer, then open it to check. The rules from the sections above are all you need.</p>
+      <details class="quiz">
+        <summary><span class="q">1</span> What is the type of <code>fun (x : Nat) => x</code>?</summary>
+        <p>\(\mathbb{N} \to \mathbb{N}\). By <span class="tag">lam</span> we assume \(x : \mathbb{N}\), and by <span class="tag">var</span> the body \(x\) then has type \(\mathbb{N}\).</p>
+      </details>
+      <details class="quiz">
+        <summary><span class="q">2</span> Does <code>isEven (isEven 3)</code> type-check?</summary>
+        <p>No. \(\mathsf{isEven}\;3 : \mathsf{Bool}\), but the outer \(\mathsf{isEven}\) needs an argument of type \(\mathbb{N}\). The second premise of <span class="tag">app</span> fails.</p>
+      </details>
+      <details class="quiz">
+        <summary><span class="q">3</span> Which statement does <code>fun a => fun b => a</code> prove?</summary>
+        <p>It has type \(A \to (B \to A)\) for any \(A\) and \(B\): “if \(A\) holds, then \(A\) holds whatever \(B\) is”. This is one of the basic axioms of propositional logic, here derived as a program.</p>
+      </details>
+      <details class="quiz">
+        <summary><span class="q">4</span> Can you write a function of type \(\forall \alpha.\;\alpha\), with no inputs at all?</summary>
+        <p>No. It would have to produce a value of every type, including the empty type, and so prove “false”. In a consistent type theory there is no such closed term. This is exactly the statement proved for the Calculus of Constructions on <a href="coc-consistent.html">this page</a>.</p>
+      </details>
+      <details class="quiz">
+        <summary><span class="q">5</span> Why does <code>head</code> on <code>Vec α 0</code> fail to type-check?</summary>
+        <p>The type of <code>head</code> asks for a vector of length \(n + 1\) for some \(n\). No natural number \(n\) satisfies \(n + 1 = 0\), so a vector of length \(0\) can never be passed to it.</p>
+      </details>
+    </section>
+
+    <section id="branches">
+      <h2>Explore the map</h2>
+      <p>The atlas groups its results into eight branches. Each card leads to the branch page, and from there to individual results with their status, connections and sources.</p>
+      <ul class="branch-grid">
+<li><a href="simple.html"><b>Simple types and Curry–Howard</b><span>The simply typed λ-calculus is the smallest interesting type theory: base types and function types. Almost every metatheoretic question asked of richer systems — normalization, decidability of equality, complexity of inhabitation, completeness of models — was first answered here.</span><small>5 results</small></a></li>
+<li><a href="polymorphism.html"><b>Polymorphism and System F</b><span>System F (Girard, Reynolds) adds quantification over types. Impredicativity — a type may quantify over all types, itself included — makes it far more expressive than simple types and breaks the naive set-theoretic reading.</span><small>6 results</small></a></li>
+<li><a href="dependent.html"><b>Dependent types and paradoxes</b><span>In dependent type theory, types may mention terms: Π- and Σ-types internalize ∀ and ∃, identity types express equality, and universes classify types. Martin-Löf type theory and the Calculus of Inductive Constructions are the two main lines, and both underlie proof assistants.</span><small>12 results · 1 on the frontier</small></a></li>
+<li><a href="univalent.html"><b>Homotopy and univalent type theory</b><span>Homotopy type theory reads types as spaces and identity proofs as paths. Voevodsky&#x27;s univalence axiom identifies equivalent types. The questions concern models, computation with univalence, and how much homotopy theory can be done synthetically.</span><small>12 results · 3 on the frontier</small></a></li>
+<li><a href="inference.html"><b>Inference, checking and unification</b><span>Type inference reconstructs types a programmer omitted, and type checking verifies those given. Unification of type or term variables drives both. The answers range from fast and complete to undecidable.</span><small>8 results</small></a></li>
+<li><a href="semantics.html"><b>Models and proof theory</b><span>Semantics explains what types mean: sets, domains, categories, realizers or spaces. Proof theory measures the logical strength of a type theory and limits what it can say about itself.</span><small>7 results · 1 on the frontier</small></a></li>
+<li><a href="substructural.html"><b>Linear, modal and resource-aware types</b><span>Removing structural rules — weakening, contraction, exchange — turns types into resources. Adding modalities controls where and when terms may be used. The results range from complexity classes captured by types to the decidability of linear logic.</span><small>9 results · 3 on the frontier</small></a></li>
+<li><a href="languages.html"><b>Type systems of programming languages</b><span>Language designers want type systems that are expressive, decidable and sound. Formal metatheory shows which combinations hold, and sometimes that a widely used language fails one of them.</span><small>8 results</small></a></li>
+      </ul>
+    </section>
+
+    <section id="reading">
+      <h2>Further reading</h2>
+      <p>Gentle starting points first, then the classic references.</p>
+      <ul class="reading"><li><a href="https://doi.org/10.1145/2699407">Propositions as types</a><span>P. Wadler · 2015</span></li><li><a href="https://www.cis.upenn.edu/~bcpierce/tapl/">Types and Programming Languages</a><span>B. C. Pierce · 2002</span></li><li><a href="https://www.paultaylor.eu/stable/Proofs+Types.html">Proofs and Types</a><span>J.-Y. Girard, Y. Lafont, P. Taylor · 1989</span></li><li><a href="https://archive-pml.github.io/martin-lof/pdfs/Bibliopolis-Book-retypeset-1984.pdf">Intuitionistic Type Theory (Bibliopolis notes, retypeset)</a><span>P. Martin-Löf · 1984</span></li><li><a href="https://homotopytypetheory.org/book/">Homotopy Type Theory: Univalent Foundations of Mathematics</a><span>The Univalent Foundations Program · 2013</span></li></ul>
+    </section>
+  </article>
+</div>
+</main>
+<script>document.getElementById('theme').addEventListener('click',()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('tt-theme',r.dataset.theme)}catch(e){}});</script>
+</body></html>

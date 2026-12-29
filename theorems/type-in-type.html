@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A type of all types makes type theory inconsistent — Type theories</title><meta name="description" content="Any dependent type theory with Π-types and a universe Type : Type proves every type inhabited. Girard derived this from a Burali-Forti-style argument; universes">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<script>try{const t=localStorage.getItem('tt-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/map.css"><script defer src="../assets/mathjax/tex-svg.js"></script></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="brand" href="../index.html"><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="9" class="b-ring"/><path d="M-3.5-5V5M-3.5 0H5" class="b-slash"/></svg><span>Type theory atlas</span></a>
+<nav class="nav" aria-label="Site"><a href="../index.html">Map</a><a href="../theorems/index.html">Theorems</a></nav>
+<button id="theme" type="button" aria-label="Toggle colour theme">◐</button></header>
+<main id="main" tabindex="-1" class="page">
+<p class="kicker"><a href="../index.html#type-in-type">Type theories map</a> · <a href="../theorems/index.html">theorem directory</a></p>
+<span class="pill s-established">Established</span>
+<h1>A type of all types makes type theory inconsistent</h1><p class="note">Proved, with a source.</p>
+<p class="lead">Any dependent type theory with Π-types and a universe \(\mathsf{Type} : \mathsf{Type}\) proves every type inhabited. Girard derived this from a Burali-Forti-style argument; universes in practical systems are therefore stratified into a hierarchy.</p>
+<section id="derivations"><h2>Mathematical derivation</h2><article><p class="proof-path"><a href="hurkens.html#derivations">Hurkens&#x27; paradox</a> → Girard&#x27;s paradox</p><details><summary>Derive the premise · Hurkens&#x27; paradox</summary><h3>A paradoxical universe (sketch)</h3>
+<p class="scope">System U⁻: the pure type system with sorts \(\ast, \square, \triangle\), axioms \(\ast : \square\) and \(\square : \triangle\), and products \((\ast,\ast), (\square,\ast), (\square,\square), (\triangle,\square)\). A summary of Hurkens&#x27; construction.</p>
+<p>Write \(\wp S := S \to \ast\) for the power set of \(S\). Polymorphism over kinds, the \((\triangle,\square)\) rule, allows a universe \(U\) that quantifies over every kind \(X\).</p>
+<div class="equation">\[\wp S := S \to \ast,\qquad U := \Pi X{:}\square.\,\big((\wp\wp X \to X) \to \wp\wp X\big).\]</div>
+<p>From \(U\) one defines terms \(\tau\) and \(\sigma\). Up to β-conversion they satisfy a powerful-universe law: \(\sigma(\tau\,C)\) consists of the predicates \(X\) whose pullback along \(\tau \circ \sigma\) lies in \(C\).</p>
+<div class="equation">\[\tau : \wp\wp U \to U,\quad \sigma : U \to \wp\wp U,\quad \sigma(\tau\,C) =_\beta \{X \mid \{y \mid \tau(\sigma\,y) \in X\} \in C\}.\]</div>
+<p>Call \(X\) inductive if every \(x\) with \(X \in \sigma\,x\) lies in \(X\), and let \(\Omega := \tau\{X \mid X \text{ inductive}\}\). A Burali-Forti argument for this set of all well-founded sets shows both that \(\Omega\) is well founded and that it is not. The result is a closed term of type \(\Pi A{:}\ast.\,A\). Hurkens&#x27; paper gives the full term, which proof assistants check mechanically.</p>
+<p class="note">References · <a href="https://doi.org/10.1007/BFb0014058">A simplification of Girard&#x27;s paradox (1995)</a></p></details><h3>Collapsing the sorts</h3>
+<p class="scope">Pure type systems: λU⁻ and λ*, the system with one sort Type, the axiom Type : Type and dependent products over Type.</p>
+<p>Send every sort of λU⁻ to the single sort \(\mathsf{Type}\). Both axioms become \(\mathsf{Type} : \mathsf{Type}\), and each of the four product rules becomes the rule for products over \(\mathsf{Type}\) in \(\mathsf{Type}\).</p>
+<div class="equation">\[\ast,\ \square,\ \triangle \;\longmapsto\; \mathsf{Type},\qquad (s_1, s_2) \;\longmapsto\; (\mathsf{Type}, \mathsf{Type}).\]</div>
+<p>This is a morphism of pure type systems. Applied throughout a derivation, it sends each rule instance of λU⁻ to an instance of the corresponding rule of λ*, and it preserves conversion. Valid judgements therefore map to valid judgements.</p>
+<p>The closed inhabitant of \(\Pi A{:}\ast.\,A\) from Hurkens&#x27; paradox becomes a closed inhabitant of \(\Pi A{:}\mathsf{Type}.\,A\). Every type theory that contains λ*, with Π-types and \(\mathsf{Type} : \mathsf{Type}\) as in Martin-Löf&#x27;s 1971 system, is inconsistent.</p>
+<p class="note">References · <a href="https://doi.org/10.1007/BFb0014058">A simplification of Girard&#x27;s paradox (1995)</a> · <a href="https://inria.hal.science/inria-00076023">An analysis of Girard&#x27;s paradox (1986)</a></p></article></section>
+<h2>Connections</h2><ul><li>Part of: <a href="../nodes/dependent.html">Dependent types and paradoxes</a></li><li>Includes: <a href="ml1971.html">Martin-Löf&#x27;s 1971 type theory, with a type of all types, is consistent</a></li><li>Includes: <a href="hurkens.html">System \(U^-\) is inconsistent</a></li></ul>
+<h2>Sources</h2><ul><li><a href="https://inria.hal.science/inria-00076023">An analysis of Girard&#x27;s paradox</a>. T. Coquand, 1986.</li><li><a href="https://doi.org/10.1007/BFb0014058">A simplification of Girard&#x27;s paradox</a>. A. J. C. Hurkens, 1995.</li></ul>
+<p class="note">Compiled 2026-12-21.</p></main>
+<script>document.getElementById('theme').addEventListener('click',()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';try{localStorage.setItem('tt-theme',r.dataset.theme)}catch(e){}});</script>
+</body></html>
