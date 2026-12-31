@@ -1,0 +1,19 @@
+{
+ "title": "How much a proof grows when its lemmas are unfolded",
+ "domain": "Normalisation of proofs",
+ "question": "How large can the normal form of a term be if each variable is used at most k times?",
+ "why": "A lemma compresses a proof by being used more than once. The size of the unfolded proof measures what the lemma was worth.",
+ "first": "Prove the linear bound for k = 1 and compute the worst case for k = 2 at low order.",
+ "done": "Matching upper and lower bounds at order two, and the known non-elementary growth recovered as the order rises.",
+ "stage": "question",
+ "opened": "2026-12-31",
+ "updated": "2026-12-31",
+ "results": [],
+ "open": [],
+ "log": [
+  {
+   "date": "2026-12-31",
+   "text": "The question was chosen and the branch opened."
+  }
+ ]
+}
