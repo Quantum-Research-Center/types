@@ -1,13 +1,13 @@
 {
   "sn-coc": {
     "title": "Saturated sets for the Calculus of Constructions (sketch)",
-    "scope": "An outline in the style of Girard's reducibility candidates, as adapted to the Calculus of Constructions by Coquand and later Geuvers. Terms are Church-style and β is the only reduction.",
+    "scope": "An outline in the style of Girard's reducibility candidates, as adapted to the Calculus of Constructions by Coquand and later Geuvers. Terms are Church-style and \\(\\beta\\) is the only reduction.",
     "steps": [
       "Write \\(\\mathsf{SN}\\) for the strongly normalizing terms. A set \\(X \\subseteq \\mathsf{SN}\\) is saturated if it contains every neutral term \\(x\\,N_1 \\cdots N_k\\) with all \\(N_i \\in \\mathsf{SN}\\), and is closed under weak head expansion: if \\(M[N/x]\\,\\vec P \\in X\\) and \\(N \\in \\mathsf{SN}\\), then \\((\\lambda x{:}A.\\,M)\\,N\\,\\vec P \\in X\\).",
       ["\\mathsf{SAT} = \\{X \\subseteq \\mathsf{SN} \\mid X \\text{ is saturated}\\}."],
       "Interpret kinds as sets of semantic objects: the kind \\(\\ast\\) denotes \\(\\mathsf{SAT}\\), and a kind that quantifies over types denotes functions between such sets. Under an assignment \\(\\xi\\) of semantic objects to type variables, every type receives a saturated set. Dependence of a type on terms is erased in this interpretation, which is what makes it well defined.",
       ["[\\![\\Pi x{:}A.\\,B]\\!]_\\xi &= \\{ M \\mid \\forall N \\in [\\![A]\\!]_\\xi.\\; M\\,N \\in [\\![B]\\!]_\\xi \\},", "[\\![\\Pi \\alpha{:}K.\\,B]\\!]_\\xi &= \\textstyle\\bigcap_{X \\in [\\![K]\\!]} [\\![B]\\!]_{\\xi[\\alpha \\mapsto X]}."],
-      "Both constructions preserve saturation. The interpretation commutes with substitution, so β-convertible types receive the same set; this is the delicate part of the proof.",
+      "Both constructions preserve saturation. The interpretation commutes with substitution, so \\(\\beta\\)-convertible types receive the same set; this is the delicate part of the proof.",
       "Soundness follows by induction on derivations. If \\(\\Gamma \\vdash M : A\\), then for every assignment \\(\\xi\\) and every substitution \\(\\sigma\\) that sends each term variable \\(x : B\\) of \\(\\Gamma\\) into \\([\\![B]\\!]_\\xi\\), the term \\(M\\sigma\\) lies in \\([\\![A]\\!]_\\xi\\). The abstraction case uses closure under weak head expansion.",
       ["\\Gamma \\vdash M : A \\;\\Longrightarrow\\; M\\sigma \\in [\\![A]\\!]_\\xi \\subseteq \\mathsf{SN}."],
       "Neutral terms lie in every saturated set, so the identity substitution is admissible. Hence \\(M \\in \\mathsf{SN}\\). A separate and simpler argument handles the types and kinds that occur inside terms."
@@ -16,10 +16,10 @@
   "sn-coc--sn-system-f": {
     "title": "System F is a fragment of the Calculus of Constructions",
     "steps": [
-      "Both systems are corners of the λ-cube and use the same rules. They differ only in which products are allowed: System F has products of types over terms and over type variables, and the Calculus of Constructions adds two more.",
+      "Both systems are corners of the \\(\\lambda\\)-cube and use the same rules. They differ only in which products are allowed: System F has products of types over terms and over type variables, and the Calculus of Constructions adds two more.",
       ["\\{(\\ast,\\ast),\\ (\\square,\\ast)\\} \\;\\subseteq\\; \\{(\\ast,\\ast),\\ (\\square,\\ast),\\ (\\ast,\\square),\\ (\\square,\\square)\\}."],
       "Translate \\(A \\to B\\) to \\(\\Pi x{:}A.\\,B\\) with \\(x\\) fresh, \\(\\forall\\alpha.\\,A\\) to \\(\\Pi\\alpha{:}\\ast.\\,A\\), and \\(\\Lambda\\alpha.\\,M\\) to \\(\\lambda\\alpha{:}\\ast.\\,M\\). The translation commutes with substitution, and every System F typing derivation becomes a derivation in the Calculus of Constructions.",
-      "The two β-rules of System F, for term and for type abstraction, both become instances of the single β-rule of the Calculus of Constructions. Each reduction step of a System F term maps to exactly one step of its translation.",
+      "The two \\(\\beta\\)-rules of System F, for term and for type abstraction, both become instances of the single \\(\\beta\\)-rule of the Calculus of Constructions. Each reduction step of a System F term maps to exactly one step of its translation.",
       ["(\\lambda x{:}A.\\,M)\\,N \\to M[N/x],\\qquad (\\Lambda\\alpha.\\,M)\\,B \\to M[B/\\alpha]."],
       "An infinite reduction sequence from a typed System F term would therefore be an infinite reduction sequence from a typed term of the Calculus of Constructions, which strong normalization rules out."
     ]
@@ -29,12 +29,12 @@
     "steps": [
       "Given simply typed terms over base types \\(o_1, \\dots, o_n\\), read each \\(o_i\\) as a type variable \\(\\alpha_i\\) of System F. Every simply typed derivation is then a System F derivation in the context \\(\\alpha_1, \\dots, \\alpha_n\\) that never uses \\(\\forall\\).",
       ["\\Gamma \\vdash_{\\lambda\\to} M : A \\;\\Longrightarrow\\; \\alpha_1, \\dots, \\alpha_n, \\Gamma \\vdash_{\\mathrm{F}} M : A."],
-      "The simply typed term contains no type abstraction, so its β-redexes, and the terms they reduce to, are the same in both systems.",
+      "The simply typed term contains no type abstraction, so its \\(\\beta\\)-redexes, and the terms they reduce to, are the same in both systems.",
       "Strong normalization of System F holds for terms typed in any context. An infinite reduction of the simply typed term would be an infinite reduction of a typed System F term, so none exists."
     ]
   },
   "sn-coc--coc-consistent": {
-    "title": "A closed normal inhabitant of ΠA:*. A cannot exist",
+    "title": "A closed normal inhabitant of \\(\\Pi A{:}{\\ast}.\\,A\\) cannot exist",
     "steps": [
       "Suppose \\(\\vdash M : \\Pi A{:}\\ast.\\,A\\) in the empty context. By strong normalization \\(M\\) has a normal form \\(M'\\), and by subject reduction \\(\\vdash M' : \\Pi A{:}\\ast.\\,A\\).",
       "A normal term is a sort, a product, an abstraction, or a neutral term \\(x\\,N_1 \\cdots N_k\\) headed by a variable. A closed term has no head variable. Sorts and products have sorts as types, while \\(\\Pi A{:}\\ast.\\,A\\) is not convertible to a sort by the Church–Rosser property. So \\(M'\\) is an abstraction, and injectivity of products, again from Church–Rosser, gives \\(M' = \\lambda A{:}\\ast.\\,N\\) with \\(N\\) normal.",
@@ -46,11 +46,11 @@
   },
   "hurkens": {
     "title": "A paradoxical universe (sketch)",
-    "scope": "System U⁻: the pure type system with sorts \\(\\ast, \\square, \\triangle\\), axioms \\(\\ast : \\square\\) and \\(\\square : \\triangle\\), and products \\((\\ast,\\ast), (\\square,\\ast), (\\square,\\square), (\\triangle,\\square)\\). A summary of Hurkens' construction.",
+    "scope": "System \\(U^-\\): the pure type system with sorts \\(\\ast, \\square, \\triangle\\), axioms \\(\\ast : \\square\\) and \\(\\square : \\triangle\\), and products \\((\\ast,\\ast), (\\square,\\ast), (\\square,\\square), (\\triangle,\\square)\\). A summary of Hurkens' construction.",
     "steps": [
       "Write \\(\\wp S := S \\to \\ast\\) for the power set of \\(S\\). Polymorphism over kinds, the \\((\\triangle,\\square)\\) rule, allows a universe \\(U\\) that quantifies over every kind \\(X\\).",
       ["\\wp S := S \\to \\ast,\\qquad U := \\Pi X{:}\\square.\\,\\big((\\wp\\wp X \\to X) \\to \\wp\\wp X\\big)."],
-      "From \\(U\\) one defines terms \\(\\tau\\) and \\(\\sigma\\). Up to β-conversion they satisfy a powerful-universe law: \\(\\sigma(\\tau\\,C)\\) consists of the predicates \\(X\\) whose pullback along \\(\\tau \\circ \\sigma\\) lies in \\(C\\).",
+      "From \\(U\\) one defines terms \\(\\tau\\) and \\(\\sigma\\). Up to \\(\\beta\\)-conversion they satisfy a powerful-universe law: \\(\\sigma(\\tau\\,C)\\) consists of the predicates \\(X\\) whose pullback along \\(\\tau \\circ \\sigma\\) lies in \\(C\\).",
       ["\\tau : \\wp\\wp U \\to U,\\quad \\sigma : U \\to \\wp\\wp U,\\quad \\sigma(\\tau\\,C) =_\\beta \\{X \\mid \\{y \\mid \\tau(\\sigma\\,y) \\in X\\} \\in C\\}."],
       "Call \\(X\\) inductive if every \\(x\\) with \\(X \\in \\sigma\\,x\\) lies in \\(X\\), and let \\(\\Omega := \\tau\\{X \\mid X \\text{ inductive}\\}\\). A Burali-Forti argument for this set of all well-founded sets shows both that \\(\\Omega\\) is well founded and that it is not. The result is a closed term of type \\(\\Pi A{:}\\ast.\\,A\\). Hurkens' paper gives the full term, which proof assistants check mechanically."
     ]
@@ -58,10 +58,10 @@
   "hurkens--type-in-type": {
     "title": "Collapsing the sorts",
     "steps": [
-      "Send every sort of λU⁻ to the single sort \\(\\mathsf{Type}\\). Both axioms become \\(\\mathsf{Type} : \\mathsf{Type}\\), and each of the four product rules becomes the rule for products over \\(\\mathsf{Type}\\) in \\(\\mathsf{Type}\\).",
+      "Send every sort of \\(\\lambda U^-\\) to the single sort \\(\\mathsf{Type}\\). Both axioms become \\(\\mathsf{Type} : \\mathsf{Type}\\), and each of the four product rules becomes the rule for products over \\(\\mathsf{Type}\\) in \\(\\mathsf{Type}\\).",
       ["\\ast,\\ \\square,\\ \\triangle \\;\\longmapsto\\; \\mathsf{Type},\\qquad (s_1, s_2) \\;\\longmapsto\\; (\\mathsf{Type}, \\mathsf{Type})."],
-      "This is a morphism of pure type systems. Applied throughout a derivation, it sends each rule instance of λU⁻ to an instance of the corresponding rule of λ*, and it preserves conversion. Valid judgements therefore map to valid judgements.",
-      "The closed inhabitant of \\(\\Pi A{:}\\ast.\\,A\\) from Hurkens' paradox becomes a closed inhabitant of \\(\\Pi A{:}\\mathsf{Type}.\\,A\\). Every type theory that contains λ*, with Π-types and \\(\\mathsf{Type} : \\mathsf{Type}\\) as in Martin-Löf's 1971 system, is inconsistent."
+      "This is a morphism of pure type systems. Applied throughout a derivation, it sends each rule instance of \\(\\lambda U^-\\) to an instance of the corresponding rule of \\(\\lambda{\\ast}\\), and it preserves conversion. Valid judgements therefore map to valid judgements.",
+      "The closed inhabitant of \\(\\Pi A{:}\\ast.\\,A\\) from Hurkens' paradox becomes a closed inhabitant of \\(\\Pi A{:}\\mathsf{Type}.\\,A\\). Every type theory that contains \\(\\lambda{\\ast}\\), with \\(\\Pi\\)-types and \\(\\mathsf{Type} : \\mathsf{Type}\\) as in Martin-Löf's 1971 system, is inconsistent."
     ]
   }
 }

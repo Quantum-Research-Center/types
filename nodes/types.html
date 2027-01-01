@@ -3,7 +3,7 @@
 <title>Type theories — Type theory atlas</title><meta name="description" content="A type theory is a formal system in which every term carries a type, and the rules for forming terms double as rules of logic. Each branch of this map collects one family of results: the metatheory of simple types, polymorphism and dependent types, univalent foundations, the decidability of inference and checking, categorical and proof-theoretic semantics, resource-sensitive and modal systems, and the type systems of real programming languages.">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <script>try{const t=localStorage.getItem('tt-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../assets/map.css"><link rel="stylesheet" href="../assets/guide.css"><script defer src="../assets/guide.js"></script><script defer src="../assets/mathjax/tex-svg.js"></script></head><body>
+<link rel="stylesheet" href="../assets/map.css"><link rel="stylesheet" href="../assets/guide.css"><script defer src="../assets/guide.js"></script><script defer src="https://quantumresearch.center/assets/mathjax-config.js"></script><script defer src="../assets/mathjax/tex-svg.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><a class="brand" href="../index.html"><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="9" class="b-ring"/><path d="M-3.5-5V5M-3.5 0H5" class="b-slash"/></svg><span>Type theory atlas</span></a>
 <nav class="nav" aria-label="Site"><a href="../index.html">Map</a><a href="../theorems/index.html">Theorems</a></nav>
@@ -107,7 +107,7 @@
       <div class="equation rule">\[ \frac{\Gamma,\; x : A \;\vdash\; t : B}{\Gamma \;\vdash\; \lambda x.\,t \;:\; A \to B}\;(\textsf{lam}) \]</div>
       <p>The symbol \(\vdash\) (a “turnstile”) separates the assumptions on its left from the conclusion on its right. The rule says: if, assuming \(x\) is an \(A\), you can show \(t\) is a \(B\), then \(\lambda x.\,t\) is a function from \(A\) to \(B\). Two more rules complete this little system: a variable has the type its context gives it, and literals like \(4\) and \(\mathsf{true}\) have their obvious types.</p>
       <div class="equation rule">\[ \frac{x : A \text{ is in } \Gamma}{\Gamma \vdash x : A}\;(\textsf{var}) \]</div>
-      <p>These few rules are the <dfn>simply typed λ-calculus</dfn>, the starting point of every type theory on the map.</p>
+      <p>These few rules are the <dfn>simply typed \(\lambda\)-calculus</dfn>, the starting point of every type theory on the map.</p>
     </section>
 
     <section id="checking">
@@ -116,7 +116,7 @@
       <pre><code>fun x => isEven (x + 1)      <span class="c">-- claimed type: Nat → Bool</span></code></pre>
       <p>A type checker works from the outside in. Each step uses one rule and leaves smaller goals behind.</p>
       <ol class="steps">
-        <li><b>Goal:</b> \(\vdash \lambda x.\,\mathsf{isEven}\,(x + 1) : \mathbb{N} \to \mathsf{Bool}\). The term is a λ, so use <span class="tag">lam</span>. The new goal adds \(x : \mathbb{N}\) to the context.</li>
+        <li><b>Goal:</b> \(\vdash \lambda x.\,\mathsf{isEven}\,(x + 1) : \mathbb{N} \to \mathsf{Bool}\). The term is a \(\lambda\), so use <span class="tag">lam</span>. The new goal adds \(x : \mathbb{N}\) to the context.</li>
         <li><b>Goal:</b> \(x : \mathbb{N} \vdash \mathsf{isEven}\,(x+1) : \mathsf{Bool}\). This is an application, so use <span class="tag">app</span> with \(f = \mathsf{isEven}\). We know \(\mathsf{isEven} : \mathbb{N} \to \mathsf{Bool}\), so it remains to show the argument is a natural number.</li>
         <li><b>Goal:</b> \(x : \mathbb{N} \vdash x + 1 : \mathbb{N}\). Addition has type \(\mathbb{N} \to \mathbb{N} \to \mathbb{N}\), so by <span class="tag">app</span> twice we need \(x : \mathbb{N}\) and \(1 : \mathbb{N}\).</li>
         <li><b>Goal:</b> \(x : \mathbb{N} \vdash x : \mathbb{N}\). The context says so: <span class="tag">var</span>. And \(1 : \mathbb{N}\) is a literal. No goals remain, so the program is well typed.</li>
@@ -126,7 +126,7 @@
         \dfrac{\dfrac{\mathsf{isEven} : \mathbb{N}\to\mathsf{Bool} \qquad \dfrac{\dfrac{}{x : \mathbb{N} \vdash x : \mathbb{N}}\,(\textsf{var}) \quad 1 : \mathbb{N}}{x : \mathbb{N} \vdash x + 1 : \mathbb{N}}\,(\textsf{app})}{x : \mathbb{N} \vdash \mathsf{isEven}\,(x+1) : \mathsf{Bool}}\,(\textsf{app})}{\vdash \lambda x.\,\mathsf{isEven}\,(x+1) : \mathbb{N} \to \mathsf{Bool}}\,(\textsf{lam})
       \]</div>
       <aside class="callout">
-        <b>Running is different from checking.</b> Checking happens once, before running, and never looks at actual inputs. Running replaces \(x\) by a value and simplifies: \((\lambda x.\,\mathsf{isEven}\,(x+1))\;3 \;\leadsto\; \mathsf{isEven}\,4 \;\leadsto\; \mathsf{true}\). This simplification is called <dfn>β-reduction</dfn>. In the simply typed λ-calculus it always stops (see <a href="sn-stlc.html">strong normalization</a>), so every well-typed program in it finishes.
+        <b>Running is different from checking.</b> Checking happens once, before running, and never looks at actual inputs. Running replaces \(x\) by a value and simplifies: \((\lambda x.\,\mathsf{isEven}\,(x+1))\;3 \;\leadsto\; \mathsf{isEven}\,4 \;\leadsto\; \mathsf{true}\). This simplification is called <dfn>\(\beta\)-reduction</dfn>. In the simply typed \(\lambda\)-calculus it always stops (see <a href="sn-stlc.html">strong normalization</a>), so every well-typed program in it finishes.
       </aside>
     </section>
 
@@ -182,7 +182,7 @@ theorem and_swap (P Q : Prop) : P ∧ Q → Q ∧ P :=
 def head : Vec α (n + 1) → α
   | .cons a _ => a</code></pre>
       <p>There is no case for the empty vector, and none is needed: the type \(\mathsf{Vec}\;\alpha\;(n+1)\) already guarantees there is a first element. The familiar runtime error “head of empty list” cannot happen, and the checker can see why.</p>
-      <p>Dependent types also complete the correspondence with logic. “For every \(n\), …” becomes a <dfn>Π-type</dfn>, a function whose result type depends on its input, and “there exists \(n\) such that …” becomes a <dfn>Σ-type</dfn>, a pair whose second part depends on its first. Equality is a type too: \(a = b\) is the type of proofs that \(a\) equals \(b\).</p>
+      <p>Dependent types also complete the correspondence with logic. “For every \(n\), …” becomes a <dfn>\(\Pi\)-type</dfn>, a function whose result type depends on its input, and “there exists \(n\) such that …” becomes a <dfn>\(\Sigma\)-type</dfn>, a pair whose second part depends on its first. Equality is a type too: \(a = b\) is the type of proofs that \(a\) equals \(b\).</p>
       <div class="equation">\[ \forall n.\, P(n) \;\leftrightarrow\; \Pi_{(n : \mathbb{N})}\, P(n) \qquad\qquad \exists n.\, P(n) \;\leftrightarrow\; \Sigma_{(n : \mathbb{N})}\, P(n) \]</div>
       <pre><code>example : 2 + 2 = 4 := rfl          <span class="c">-- both sides compute to 4, so "reflexivity" proves it</span>
 
@@ -249,9 +249,9 @@ theorem add_zero' (n : Nat) : n + 0 = n := rfl
       <h2>Explore the map</h2>
       <p>The atlas groups its results into eight branches. Each card leads to the branch page, and from there to individual results with their status, connections and sources.</p>
       <ul class="branch-grid">
-<li><a href="simple.html"><b>Simple types and Curry–Howard</b><span>The simply typed λ-calculus is the smallest interesting type theory: base types and function types. Almost every metatheoretic question asked of richer systems — normalization, decidability of equality, complexity of inhabitation, completeness of models — was first answered here.</span><small>5 results</small></a></li>
+<li><a href="simple.html"><b>Simple types and Curry–Howard</b><span>The simply typed \(\lambda\)-calculus is the smallest interesting type theory: base types and function types. Almost every metatheoretic question asked of richer systems — normalization, decidability of equality, complexity of inhabitation, completeness of models — was first answered here.</span><small>5 results</small></a></li>
 <li><a href="polymorphism.html"><b>Polymorphism and System F</b><span>System F (Girard, Reynolds) adds quantification over types. Impredicativity — a type may quantify over all types, itself included — makes it far more expressive than simple types and breaks the naive set-theoretic reading.</span><small>6 results</small></a></li>
-<li><a href="dependent.html"><b>Dependent types and paradoxes</b><span>In dependent type theory, types may mention terms: Π- and Σ-types internalize ∀ and ∃, identity types express equality, and universes classify types. Martin-Löf type theory and the Calculus of Inductive Constructions are the two main lines, and both underlie proof assistants.</span><small>12 results · 1 on the frontier</small></a></li>
+<li><a href="dependent.html"><b>Dependent types and paradoxes</b><span>In dependent type theory, types may mention terms: \(\Pi\)- and \(\Sigma\)-types internalize \(\forall\) and \(\exists\), identity types express equality, and universes classify types. Martin-Löf type theory and the Calculus of Inductive Constructions are the two main lines, and both underlie proof assistants.</span><small>12 results · 1 on the frontier</small></a></li>
 <li><a href="univalent.html"><b>Homotopy and univalent type theory</b><span>Homotopy type theory reads types as spaces and identity proofs as paths. Voevodsky&#x27;s univalence axiom identifies equivalent types. The questions concern models, computation with univalence, and how much homotopy theory can be done synthetically.</span><small>12 results · 3 on the frontier</small></a></li>
 <li><a href="inference.html"><b>Inference, checking and unification</b><span>Type inference reconstructs types a programmer omitted, and type checking verifies those given. Unification of type or term variables drives both. The answers range from fast and complete to undecidable.</span><small>8 results</small></a></li>
 <li><a href="semantics.html"><b>Models and proof theory</b><span>Semantics explains what types mean: sets, domains, categories, realizers or spaces. Proof theory measures the logical strength of a type theory and limits what it can say about itself.</span><small>7 results · 1 on the frontier</small></a></li>

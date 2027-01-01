@@ -3,7 +3,7 @@
 <title>The Calculus of Constructions is strongly normalizing — Type theories</title><meta name="description" content="The Calculus of Constructions combines dependent types with impredicative polymorphism, the top corner of Barendregt&#x27;s λ-cube. Every well-typed term is strongly">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <script>try{const t=localStorage.getItem('tt-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
-<link rel="stylesheet" href="../assets/map.css"><script defer src="../assets/mathjax/tex-svg.js"></script></head><body>
+<link rel="stylesheet" href="../assets/map.css"><script defer src="https://quantumresearch.center/assets/mathjax-config.js"></script><script defer src="../assets/mathjax/tex-svg.js"></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><a class="brand" href="../index.html"><svg viewBox="-12 -12 24 24" aria-hidden="true"><circle r="9" class="b-ring"/><path d="M-3.5-5V5M-3.5 0H5" class="b-slash"/></svg><span>Type theory atlas</span></a>
 <nav class="nav" aria-label="Site"><a href="../index.html">Map</a><a href="../theorems/index.html">Theorems</a></nav>
@@ -12,14 +12,14 @@
 <p class="kicker"><a href="../index.html#sn-coc">Type theories map</a></p>
 <span class="pill s-established">Established</span>
 <h1>The Calculus of Constructions is strongly normalizing</h1><p class="note">Proved, with a source.</p>
-<p class="lead">The Calculus of Constructions combines dependent types with impredicative polymorphism, the top corner of Barendregt&#x27;s λ-cube. Every well-typed term is strongly normalizing, so type checking is decidable.</p>
+<p class="lead">The Calculus of Constructions combines dependent types with impredicative polymorphism, the top corner of Barendregt&#x27;s \(\lambda\)-cube. Every well-typed term is strongly normalizing, so type checking is decidable.</p>
 <section id="derivations"><h2>Mathematical derivation</h2><article><h3>Saturated sets for the Calculus of Constructions (sketch)</h3>
-<p class="scope">An outline in the style of Girard&#x27;s reducibility candidates, as adapted to the Calculus of Constructions by Coquand and later Geuvers. Terms are Church-style and β is the only reduction.</p>
+<p class="scope">An outline in the style of Girard&#x27;s reducibility candidates, as adapted to the Calculus of Constructions by Coquand and later Geuvers. Terms are Church-style and \(\beta\) is the only reduction.</p>
 <p>Write \(\mathsf{SN}\) for the strongly normalizing terms. A set \(X \subseteq \mathsf{SN}\) is saturated if it contains every neutral term \(x\,N_1 \cdots N_k\) with all \(N_i \in \mathsf{SN}\), and is closed under weak head expansion: if \(M[N/x]\,\vec P \in X\) and \(N \in \mathsf{SN}\), then \((\lambda x{:}A.\,M)\,N\,\vec P \in X\).</p>
 <div class="equation">\[\mathsf{SAT} = \{X \subseteq \mathsf{SN} \mid X \text{ is saturated}\}.\]</div>
 <p>Interpret kinds as sets of semantic objects: the kind \(\ast\) denotes \(\mathsf{SAT}\), and a kind that quantifies over types denotes functions between such sets. Under an assignment \(\xi\) of semantic objects to type variables, every type receives a saturated set. Dependence of a type on terms is erased in this interpretation, which is what makes it well defined.</p>
 <div class="equation">\[\begin{aligned}[\![\Pi x{:}A.\,B]\!]_\xi &amp;= \{ M \mid \forall N \in [\![A]\!]_\xi.\; M\,N \in [\![B]\!]_\xi \}, \\[.35em] [\![\Pi \alpha{:}K.\,B]\!]_\xi &amp;= \textstyle\bigcap_{X \in [\![K]\!]} [\![B]\!]_{\xi[\alpha \mapsto X]}.\end{aligned}\]</div>
-<p>Both constructions preserve saturation. The interpretation commutes with substitution, so β-convertible types receive the same set; this is the delicate part of the proof.</p>
+<p>Both constructions preserve saturation. The interpretation commutes with substitution, so \(\beta\)-convertible types receive the same set; this is the delicate part of the proof.</p>
 <p>Soundness follows by induction on derivations. If \(\Gamma \vdash M : A\), then for every assignment \(\xi\) and every substitution \(\sigma\) that sends each term variable \(x : B\) of \(\Gamma\) into \([\![B]\!]_\xi\), the term \(M\sigma\) lies in \([\![A]\!]_\xi\). The abstraction case uses closure under weak head expansion.</p>
 <div class="equation">\[\Gamma \vdash M : A \;\Longrightarrow\; M\sigma \in [\![A]\!]_\xi \subseteq \mathsf{SN}.\]</div>
 <p>Neutral terms lie in every saturated set, so the identity substitution is admissible. Hence \(M \in \mathsf{SN}\). A separate and simpler argument handles the types and kinds that occur inside terms.</p>

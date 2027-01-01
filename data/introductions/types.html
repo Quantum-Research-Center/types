@@ -97,7 +97,7 @@
       <div class="equation rule">\[ \frac{\Gamma,\; x : A \;\vdash\; t : B}{\Gamma \;\vdash\; \lambda x.\,t \;:\; A \to B}\;(\textsf{lam}) \]</div>
       <p>The symbol \(\vdash\) (a “turnstile”) separates the assumptions on its left from the conclusion on its right. The rule says: if, assuming \(x\) is an \(A\), you can show \(t\) is a \(B\), then \(\lambda x.\,t\) is a function from \(A\) to \(B\). Two more rules complete this little system: a variable has the type its context gives it, and literals like \(4\) and \(\mathsf{true}\) have their obvious types.</p>
       <div class="equation rule">\[ \frac{x : A \text{ is in } \Gamma}{\Gamma \vdash x : A}\;(\textsf{var}) \]</div>
-      <p>These few rules are the <dfn>simply typed λ-calculus</dfn>, the starting point of every type theory on the map.</p>
+      <p>These few rules are the <dfn>simply typed \(\lambda\)-calculus</dfn>, the starting point of every type theory on the map.</p>
     </section>
 
     <section id="checking">
@@ -106,7 +106,7 @@
       <pre><code>fun x => isEven (x + 1)      <span class="c">-- claimed type: Nat → Bool</span></code></pre>
       <p>A type checker works from the outside in. Each step uses one rule and leaves smaller goals behind.</p>
       <ol class="steps">
-        <li><b>Goal:</b> \(\vdash \lambda x.\,\mathsf{isEven}\,(x + 1) : \mathbb{N} \to \mathsf{Bool}\). The term is a λ, so use <span class="tag">lam</span>. The new goal adds \(x : \mathbb{N}\) to the context.</li>
+        <li><b>Goal:</b> \(\vdash \lambda x.\,\mathsf{isEven}\,(x + 1) : \mathbb{N} \to \mathsf{Bool}\). The term is a \(\lambda\), so use <span class="tag">lam</span>. The new goal adds \(x : \mathbb{N}\) to the context.</li>
         <li><b>Goal:</b> \(x : \mathbb{N} \vdash \mathsf{isEven}\,(x+1) : \mathsf{Bool}\). This is an application, so use <span class="tag">app</span> with \(f = \mathsf{isEven}\). We know \(\mathsf{isEven} : \mathbb{N} \to \mathsf{Bool}\), so it remains to show the argument is a natural number.</li>
         <li><b>Goal:</b> \(x : \mathbb{N} \vdash x + 1 : \mathbb{N}\). Addition has type \(\mathbb{N} \to \mathbb{N} \to \mathbb{N}\), so by <span class="tag">app</span> twice we need \(x : \mathbb{N}\) and \(1 : \mathbb{N}\).</li>
         <li><b>Goal:</b> \(x : \mathbb{N} \vdash x : \mathbb{N}\). The context says so: <span class="tag">var</span>. And \(1 : \mathbb{N}\) is a literal. No goals remain, so the program is well typed.</li>
@@ -116,7 +116,7 @@
         \dfrac{\dfrac{\mathsf{isEven} : \mathbb{N}\to\mathsf{Bool} \qquad \dfrac{\dfrac{}{x : \mathbb{N} \vdash x : \mathbb{N}}\,(\textsf{var}) \quad 1 : \mathbb{N}}{x : \mathbb{N} \vdash x + 1 : \mathbb{N}}\,(\textsf{app})}{x : \mathbb{N} \vdash \mathsf{isEven}\,(x+1) : \mathsf{Bool}}\,(\textsf{app})}{\vdash \lambda x.\,\mathsf{isEven}\,(x+1) : \mathbb{N} \to \mathsf{Bool}}\,(\textsf{lam})
       \]</div>
       <aside class="callout">
-        <b>Running is different from checking.</b> Checking happens once, before running, and never looks at actual inputs. Running replaces \(x\) by a value and simplifies: \((\lambda x.\,\mathsf{isEven}\,(x+1))\;3 \;\leadsto\; \mathsf{isEven}\,4 \;\leadsto\; \mathsf{true}\). This simplification is called <dfn>β-reduction</dfn>. In the simply typed λ-calculus it always stops (see <a href="sn-stlc.html">strong normalization</a>), so every well-typed program in it finishes.
+        <b>Running is different from checking.</b> Checking happens once, before running, and never looks at actual inputs. Running replaces \(x\) by a value and simplifies: \((\lambda x.\,\mathsf{isEven}\,(x+1))\;3 \;\leadsto\; \mathsf{isEven}\,4 \;\leadsto\; \mathsf{true}\). This simplification is called <dfn>\(\beta\)-reduction</dfn>. In the simply typed \(\lambda\)-calculus it always stops (see <a href="sn-stlc.html">strong normalization</a>), so every well-typed program in it finishes.
       </aside>
     </section>
 
@@ -172,7 +172,7 @@ theorem and_swap (P Q : Prop) : P ∧ Q → Q ∧ P :=
 def head : Vec α (n + 1) → α
   | .cons a _ => a</code></pre>
       <p>There is no case for the empty vector, and none is needed: the type \(\mathsf{Vec}\;\alpha\;(n+1)\) already guarantees there is a first element. The familiar runtime error “head of empty list” cannot happen, and the checker can see why.</p>
-      <p>Dependent types also complete the correspondence with logic. “For every \(n\), …” becomes a <dfn>Π-type</dfn>, a function whose result type depends on its input, and “there exists \(n\) such that …” becomes a <dfn>Σ-type</dfn>, a pair whose second part depends on its first. Equality is a type too: \(a = b\) is the type of proofs that \(a\) equals \(b\).</p>
+      <p>Dependent types also complete the correspondence with logic. “For every \(n\), …” becomes a <dfn>\(\Pi\)-type</dfn>, a function whose result type depends on its input, and “there exists \(n\) such that …” becomes a <dfn>\(\Sigma\)-type</dfn>, a pair whose second part depends on its first. Equality is a type too: \(a = b\) is the type of proofs that \(a\) equals \(b\).</p>
       <div class="equation">\[ \forall n.\, P(n) \;\leftrightarrow\; \Pi_{(n : \mathbb{N})}\, P(n) \qquad\qquad \exists n.\, P(n) \;\leftrightarrow\; \Sigma_{(n : \mathbb{N})}\, P(n) \]</div>
       <pre><code>example : 2 + 2 = 4 := rfl          <span class="c">-- both sides compute to 4, so "reflexivity" proves it</span>
 

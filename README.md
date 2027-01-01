@@ -38,8 +38,15 @@ The atlas uses [`data/types.json`](data/types.json).
   (`depends`, `narrows`, `generalises`, `evades`, `related`). An optional `trajectory` adds a dated research history.
 - `papers`: authors, year, title and URL.
 - `layout`: which branches sit on the left and right of the map.
-- `notation` maps plain text in each node to TeX for the individual pages and theorem directory.
-  The map keeps its plain-text labels and search terms.
+
+### Maths
+
+Formulas and variables in the JSON files are TeX between `\\(` and `\\)` (the backslash is doubled in JSON), and MathJax sets them
+on every page, in the map's labels and in its panels. Search, page titles and the downloaded log use their text form.
+The build stops at maths outside TeX.
+
+Every page loads MathJax 3.2.2 from `assets/mathjax/tex-svg.js` and the settings of quantumresearch.center. The copy is the
+unmodified `es5/tex-svg.js` bundle from the `mathjax` npm package, distributed under the [Apache 2.0 license](assets/mathjax/LICENSE).
 
 ### Mathematical derivations
 
@@ -62,10 +69,6 @@ with `$title`, `$results` and `$references` placeholders, styled by `assets/guid
 The central page, [`nodes/types.html`](nodes/types.html), uses this for a beginner's introduction to type theory
 with worked examples in Lean 4 ([`data/introductions/types.html`](data/introductions/types.html)).
 Write a literal dollar sign in a template as `$$`.
-
-Pages with formulas load MathJax 3.2.2 from `assets/mathjax/tex-svg.js` for offline typesetting.
-This is the unmodified `es5/tex-svg.js` bundle from the `mathjax` npm package, distributed under
-the [Apache 2.0 license](assets/mathjax/LICENSE).
 
 Rebuild with
 

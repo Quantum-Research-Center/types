@@ -3,25 +3,25 @@
     {
       "from": "sn-coc",
       "to": "sn-system-f",
-      "scope": "Church-style System F (λ2) and the Calculus of Constructions (λC) with β-reduction, as corners of Barendregt's λ-cube.",
+      "scope": "Church-style System F (\\(\\lambda 2\\)) and the Calculus of Constructions (\\(\\lambda C\\)) with \\(\\beta\\)-reduction, as corners of Barendregt's \\(\\lambda\\)-cube.",
       "sources": ["coquand-huet1988", "proofs-types"]
     },
     {
       "from": "sn-system-f",
       "to": "sn-stlc",
-      "scope": "Church-style simply typed λ-calculus over a set of base types, with β-reduction.",
+      "scope": "Church-style simply typed \\(\\lambda\\)-calculus over a set of base types, with \\(\\beta\\)-reduction.",
       "sources": ["proofs-types", "tait1967"]
     },
     {
       "from": "sn-coc",
       "to": "coc-consistent",
-      "scope": "The Calculus of Constructions with β-conversion, using subject reduction and the Church–Rosser property.",
+      "scope": "The Calculus of Constructions with \\(\\beta\\)-conversion, using subject reduction and the Church–Rosser property.",
       "sources": ["coquand-huet1988"]
     },
     {
       "from": "hurkens",
       "to": "type-in-type",
-      "scope": "Pure type systems: λU⁻ and λ*, the system with one sort Type, the axiom Type : Type and dependent products over Type.",
+      "scope": "Pure type systems: \\(\\lambda U^-\\) and \\(\\lambda{\\ast}\\), the system with one sort \\(\\mathsf{Type}\\), the axiom \\(\\mathsf{Type} : \\mathsf{Type}\\) and dependent products over \\(\\mathsf{Type}\\).",
       "sources": ["hurkens1995", "coquand1986"]
     }
   ]

@@ -202,10 +202,11 @@ details[open] > summary::before { transform: rotate(45deg); }
 .cross { fill: none; stroke: var(--accent); stroke-width: 1.7; stroke-dasharray: 5 4; animation: march 1.2s linear infinite; }
 @keyframes march { to { stroke-dashoffset: -18; } }
 .node { cursor: pointer; transition: opacity .2s; }
+.node .maths { fill: var(--ink-soft); transition: fill .15s; }
 .node text { fill: var(--ink-soft); paint-order: stroke; stroke: var(--card-2); stroke-width: 3px; stroke-linejoin: round; transition: fill .15s; }
-.node:hover text, .node:focus-visible text { fill: var(--accent); }
+.node:hover :is(text, .maths), .node:focus-visible :is(text, .maths) { fill: var(--accent); }
 .node:focus-visible { outline: none; }
-.node.frontier text { fill: var(--heading); font-weight: 650; }
+.node.frontier :is(text, .maths) { fill: var(--heading); font-weight: 650; }
 .node.n-topic text { fill: var(--heading); font: 700 14.5px var(--sans); letter-spacing: -.01em; stroke-width: 5px; }
 .hit { fill: transparent; transition: fill .15s; }
 .node:hover .hit { fill: color-mix(in srgb, var(--accent) 10%, transparent); }
@@ -226,8 +227,8 @@ details[open] > summary::before { transform: rotate(45deg); }
 .n-refuted text { text-decoration: line-through; text-decoration-color: var(--dot); }
 .pips rect { fill: var(--accent); }
 .node.selected .hit { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.5; }
-.node.selected text { fill: var(--accent-strong); font-weight: 700; }
-.node.connected text { fill: var(--accent); }
+.node.selected :is(text, .maths) { fill: var(--accent-strong); font-weight: 700; }
+.node.connected :is(text, .maths) { fill: var(--accent); }
 .node.dim, .edge.dim { opacity: .12; }
 
 /* Detail panel */

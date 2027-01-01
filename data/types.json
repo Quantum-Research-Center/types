@@ -71,49 +71,6 @@
       "substructural"
     ]
   },
-  "notation": {
-    "type-in-type": {
-      "Type : Type": "\\mathsf{Type} : \\mathsf{Type}"
-    },
-    "hurkens": {
-      "U⁻": "U^-"
-    },
-    "coc-consistent": {
-      "∀A. A": "\\forall A.\\,A",
-      "Π A : *. A": "\\Pi A{:}{*}.\\,A"
-    },
-    "parametricity": {
-      "∀α. List α → List α": "\\forall\\alpha.\\,\\mathsf{List}\\,\\alpha \\to \\mathsf{List}\\,\\alpha"
-    },
-    "not-set-theoretic": {
-      "A → B": "A \\to B"
-    },
-    "univalence-uip": {
-      "Bool = Bool": "\\mathsf{Bool} = \\mathsf{Bool}"
-    },
-    "cubical-canonicity": {
-      "ℕ": "\\mathbb{N}"
-    },
-    "brunerie-number": {
-      "π₄(S³) ≅ ℤ/2": "\\pi_4(S^3) \\cong \\mathbb{Z}/2",
-      "π₄(S³)": "\\pi_4(S^3)",
-      "ℤ/n": "\\mathbb{Z}/n",
-      "n = ±2": "n = \\pm 2",
-      "−2": "-2"
-    },
-    "guarded": {
-      "▷": "\\triangleright"
-    },
-    "rustbelt": {
-      "λRust": "\\lambda_{\\mathrm{Rust}}"
-    },
-    "geuvers-induction": {
-      "λP2": "\\lambda P2"
-    },
-    "fsub-undecidable": {
-      "F<:": "F_{<:}"
-    }
-  },
   "nodes": [
     {
       "id": "types",
@@ -134,7 +91,7 @@
       "kind": "topic",
       "label": "Simple types",
       "title": "Simple types and Curry–Howard",
-      "statement": "The simply typed λ-calculus is the smallest interesting type theory: base types and function types. Almost every metatheoretic question asked of richer systems — normalization, decidability of equality, complexity of inhabitation, completeness of models — was first answered here.",
+      "statement": "The simply typed \\(\\lambda\\)-calculus is the smallest interesting type theory: base types and function types. Almost every metatheoretic question asked of richer systems — normalization, decidability of equality, complexity of inhabitation, completeness of models — was first answered here.",
       "sources": [
         "tapl",
         "proofs-types"
@@ -147,7 +104,7 @@
       "status": "established",
       "label": "Curry–Howard correspondence",
       "title": "Propositions are types and proofs are programs",
-      "statement": "Natural-deduction proofs in intuitionistic implicational logic correspond one-to-one with simply typed λ-terms; implication is the function type, and normalizing a proof by removing detours is β-reduction. The correspondence extends to conjunction (products), disjunction (sums), quantifiers (dependent and polymorphic types) and beyond.",
+      "statement": "Natural-deduction proofs in intuitionistic implicational logic correspond one-to-one with simply typed \\(\\lambda\\)-terms; implication is the function type, and normalizing a proof by removing detours is \\(\\beta\\)-reduction. The correspondence extends to conjunction (products), disjunction (sums), quantifiers (dependent and polymorphic types) and beyond.",
       "sources": [
         "wadler2015",
         "proofs-types"
@@ -160,7 +117,7 @@
       "status": "established",
       "label": "Strong normalization (STLC)",
       "title": "Every reduction sequence of a simply typed term terminates",
-      "statement": "No simply typed λ-term admits an infinite β-reduction sequence. Tait's method assigns each type a set of 'reducible' terms and shows that every typed term is reducible; this technique of logical relations became the standard tool for normalization proofs.",
+      "statement": "No simply typed \\(\\lambda\\)-term admits an infinite \\(\\beta\\)-reduction sequence. Tait's method assigns each type a set of 'reducible' terms and shows that every typed term is reducible; this technique of logical relations became the standard tool for normalization proofs.",
       "sources": [
         "tait1967",
         "proofs-types"
@@ -177,8 +134,8 @@
       "parent": "sn-stlc",
       "status": "established",
       "label": "Equality is not elementary",
-      "title": "Deciding βη-equality of simply typed terms is not elementary recursive",
-      "statement": "Normal forms always exist, so equality is decidable, but no algorithm runs within any fixed tower of exponentials: deciding whether two simply typed terms are βη-equal is not elementary recursive.",
+      "title": "Deciding \\(\\beta\\eta\\)-equality of simply typed terms is not elementary recursive",
+      "statement": "Normal forms always exist, so equality is decidable, but no algorithm runs within any fixed tower of exponentials: deciding whether two simply typed terms are \\(\\beta\\eta\\)-equal is not elementary recursive.",
       "sources": [
         "statman1979"
       ]
@@ -199,8 +156,8 @@
       "parent": "simple",
       "status": "established",
       "label": "Equivalence with sums",
-      "title": "βη-equivalence is decidable for simple types with sums and the empty type",
-      "statement": "With binary sums, η-rules interact badly with reduction and normal forms are no longer unique. Normalization by evaluation settled decidability for sums; deciding equivalence in the presence of the empty type as well took until 2017.",
+      "title": "\\(\\beta\\eta\\)-equivalence is decidable for simple types with sums and the empty type",
+      "statement": "With binary sums, \\(\\eta\\)-rules interact badly with reduction and normal forms are no longer unique. Normalization by evaluation settled decidability for sums; deciding equivalence in the presence of the empty type as well took until 2017.",
       "sources": [
         "adhs2001",
         "scherer2017"
@@ -264,7 +221,7 @@
       "status": "established",
       "label": "Parametricity",
       "title": "Polymorphic functions act uniformly on all types",
-      "statement": "Reynolds' abstraction theorem: every term of System F preserves every relation between interpretations of its type variables. Consequences are 'free theorems', for example that any function of type ∀α. List α → List α commutes with mapping.",
+      "statement": "Reynolds' abstraction theorem: every term of System F preserves every relation between interpretations of its type variables. Consequences are 'free theorems', for example that any function of type \\(\\forall\\alpha.\\,\\mathsf{List}\\,\\alpha \\to \\mathsf{List}\\,\\alpha\\) commutes with mapping.",
       "sources": [
         "reynolds1983",
         "wadler1989"
@@ -276,7 +233,7 @@
       "status": "established",
       "label": "Polymorphism is not set-theoretic",
       "title": "System F has no classical set-theoretic model with full function spaces",
-      "statement": "There is no model of System F in classical set theory where types are sets, A → B is the set of all functions and ∀ is interpreted as a set-indexed product. A polymorphic type would have to contain a set isomorphic to its own double power set.",
+      "statement": "There is no model of System F in classical set theory where types are sets, \\(A \\to B\\) is the set of all functions and \\(\\forall\\) is interpreted as a set-indexed product. A polymorphic type would have to contain a set isomorphic to its own double power set.",
       "sources": [
         "reynolds1984"
       ]
@@ -285,9 +242,9 @@
       "id": "fsub-undecidable",
       "parent": "polymorphism",
       "status": "established",
-      "label": "F<: subtyping is undecidable",
+      "label": "\\(F_{<:}\\) subtyping is undecidable",
       "title": "Subtyping in System F with bounded quantification is undecidable",
-      "statement": "In full F<:, where bounded quantifiers are compared contravariantly in their bounds, the subtype relation is undecidable. Practical languages use the decidable 'kernel' rule or other restrictions.",
+      "statement": "In full \\(F_{<:}\\), where bounded quantifiers are compared contravariantly in their bounds, the subtype relation is undecidable. Practical languages use the decidable 'kernel' rule or other restrictions.",
       "sources": [
         "pierce1994"
       ],
@@ -320,7 +277,7 @@
       "kind": "topic",
       "label": "Dependent types",
       "title": "Dependent types and paradoxes",
-      "statement": "In dependent type theory, types may mention terms: Π- and Σ-types internalize ∀ and ∃, identity types express equality, and universes classify types. Martin-Löf type theory and the Calculus of Inductive Constructions are the two main lines, and both underlie proof assistants.",
+      "statement": "In dependent type theory, types may mention terms: \\(\\Pi\\)- and \\(\\Sigma\\)-types internalize \\(\\forall\\) and \\(\\exists\\), identity types express equality, and universes classify types. Martin-Löf type theory and the Calculus of Inductive Constructions are the two main lines, and both underlie proof assistants.",
       "sources": [
         "martin-lof1984",
         "coquand-huet1988"
@@ -333,7 +290,7 @@
       "status": "established",
       "label": "Girard's paradox",
       "title": "A type of all types makes type theory inconsistent",
-      "statement": "Any dependent type theory with Π-types and a universe Type : Type proves every type inhabited. Girard derived this from a Burali-Forti-style argument; universes in practical systems are therefore stratified into a hierarchy.",
+      "statement": "Any dependent type theory with \\(\\Pi\\)-types and a universe \\(\\mathsf{Type} : \\mathsf{Type}\\) proves every type inhabited. Girard derived this from a Burali-Forti-style argument; universes in practical systems are therefore stratified into a hierarchy.",
       "sources": [
         "coquand1986",
         "hurkens1995"
@@ -345,7 +302,7 @@
       "status": "refuted",
       "label": "Martin-Löf 1971",
       "title": "Martin-Löf's 1971 type theory, with a type of all types, is consistent",
-      "statement": "Martin-Löf's first type theory included Type : Type. Girard's paradox showed it inconsistent, and Martin-Löf replaced it with the predicative theory of 1972–73 with a hierarchy of universes.",
+      "statement": "Martin-Löf's first type theory included \\(\\mathsf{Type} : \\mathsf{Type}\\). Girard's paradox showed it inconsistent, and Martin-Löf replaced it with the predicative theory of 1972–73 with a hierarchy of universes.",
       "sources": [
         "coquand1986",
         "martin-lof1975"
@@ -356,8 +313,8 @@
       "parent": "type-in-type",
       "status": "established",
       "label": "Hurkens' paradox",
-      "title": "System U⁻ is inconsistent",
-      "statement": "Hurkens gave a short inconsistency proof in System U⁻, which only adds polymorphism over kinds to higher-order polymorphism. The proof is small enough to be run in proof assistants as a test of universe checking.",
+      "title": "System \\(U^-\\) is inconsistent",
+      "statement": "Hurkens gave a short inconsistency proof in System \\(U^-\\), which only adds polymorphism over kinds to higher-order polymorphism. The proof is small enough to be run in proof assistants as a test of universe checking.",
       "sources": [
         "hurkens1995"
       ]
@@ -368,7 +325,7 @@
       "status": "established",
       "label": "MLTT conversion is decidable",
       "title": "Intensional Martin-Löf type theory is normalizing and its type checking is decidable",
-      "statement": "In intensional MLTT, every term has a normal form and definitional equality can be decided by comparing normal forms, so type checking is decidable. A complete proof for a theory with Π, Σ, natural numbers and a universe has been mechanized in Agda.",
+      "statement": "In intensional MLTT, every term has a normal form and definitional equality can be decided by comparing normal forms, so type checking is decidable. A complete proof for a theory with \\(\\Pi\\), \\(\\Sigma\\), natural numbers and a universe has been mechanized in Agda.",
       "sources": [
         "martin-lof1975",
         "aov2018"
@@ -380,7 +337,7 @@
       "status": "established",
       "label": "Extensional TT is undecidable",
       "title": "Type checking for extensional type theory is undecidable",
-      "statement": "Equality reflection — a proof of a = b makes a and b definitionally equal — lets definitional equality depend on arbitrary propositional proofs, so type checking becomes undecidable. Extensional type theory is conservative over intensional type theory with function extensionality and uniqueness of identity proofs.",
+      "statement": "Equality reflection — a proof of \\(a = b\\) makes \\(a\\) and \\(b\\) definitionally equal — lets definitional equality depend on arbitrary propositional proofs, so type checking becomes undecidable. Extensional type theory is conservative over intensional type theory with function extensionality and uniqueness of identity proofs.",
       "sources": [
         "martin-lof1984",
         "hofmann1995"
@@ -398,7 +355,7 @@
       "status": "established",
       "label": "UIP is independent",
       "title": "Uniqueness of identity proofs is not provable in intensional type theory",
-      "statement": "The groupoid model interprets types as groupoids and identity types as their hom-sets. Some identity types there have distinct elements, so intensional MLTT cannot prove that any two proofs of a = b are equal.",
+      "statement": "The groupoid model interprets types as groupoids and identity types as their hom-sets. Some identity types there have distinct elements, so intensional MLTT cannot prove that any two proofs of \\(a = b\\) are equal.",
       "sources": [
         "hofmann-streicher1994"
       ]
@@ -407,9 +364,9 @@
       "id": "without-k",
       "parent": "uip-independent",
       "status": "established",
-      "label": "Pattern matching without K",
+      "label": "Pattern matching without \\(K\\)",
       "title": "Dependent pattern matching can be restricted to avoid UIP",
-      "statement": "Unrestricted dependent pattern matching proves Streicher's axiom K, and hence UIP. A restricted unification algorithm makes every accepted definition reducible to standard eliminators, so pattern matching becomes compatible with univalence.",
+      "statement": "Unrestricted dependent pattern matching proves Streicher's axiom \\(K\\), and hence UIP. A restricted unification algorithm makes every accepted definition reducible to standard eliminators, so pattern matching becomes compatible with univalence.",
       "sources": [
         "cockx2014"
       ],
@@ -426,7 +383,7 @@
       "status": "established",
       "label": "Strong normalization (CoC)",
       "title": "The Calculus of Constructions is strongly normalizing",
-      "statement": "The Calculus of Constructions combines dependent types with impredicative polymorphism, the top corner of Barendregt's λ-cube. Every well-typed term is strongly normalizing, so type checking is decidable.",
+      "statement": "The Calculus of Constructions combines dependent types with impredicative polymorphism, the top corner of Barendregt's \\(\\lambda\\)-cube. Every well-typed term is strongly normalizing, so type checking is decidable.",
       "sources": [
         "coquand-huet1988"
       ],
@@ -442,8 +399,8 @@
       "parent": "sn-coc",
       "status": "established",
       "label": "CoC is consistent",
-      "title": "No closed term of the Calculus of Constructions inhabits ∀A. A",
-      "statement": "Read as a logic, the Calculus of Constructions is consistent: the type Π A : *. A has no closed inhabitant. Consistency follows from normalization, since a closed normal term of that type cannot exist.",
+      "title": "No closed term of the Calculus of Constructions inhabits \\(\\forall A.\\,A\\)",
+      "statement": "Read as a logic, the Calculus of Constructions is consistent: the type \\(\\Pi A{:}{\\ast}.\\,A\\) has no closed inhabitant. Consistency follows from normalization, since a closed normal term of that type cannot exist.",
       "sources": [
         "coquand-huet1988"
       ]
@@ -454,7 +411,7 @@
       "status": "established",
       "label": "Impredicative encodings lack induction",
       "title": "Induction for Church-encoded naturals is not derivable in second-order dependent type theory",
-      "statement": "Impredicative encodings define natural numbers and other data, but their dependent eliminators cannot be derived in λP2. Inductive types must therefore be added as primitives, as in the Calculus of Inductive Constructions.",
+      "statement": "Impredicative encodings define natural numbers and other data, but their dependent eliminators cannot be derived in \\(\\lambda P2\\). Inductive types must therefore be added as primitives, as in the Calculus of Inductive Constructions.",
       "sources": [
         "geuvers2001"
       ]
@@ -525,7 +482,7 @@
       "status": "established",
       "label": "Simplicial model is non-constructive",
       "title": "The Kan simplicial set model cannot be carried out constructively",
-      "statement": "In a constructive metatheory, Kan fibrations of simplicial sets are not closed under Π-types. A constructive account of univalence needs a different model, which motivated cubical type theory.",
+      "statement": "In a constructive metatheory, Kan fibrations of simplicial sets are not closed under \\(\\Pi\\)-types. A constructive account of univalence needs a different model, which motivated cubical type theory.",
       "sources": [
         "bcp2015"
       ],
@@ -542,7 +499,7 @@
       "status": "established",
       "label": "Univalence refutes UIP",
       "title": "With univalence, the universe is not a set",
-      "statement": "Under univalence, the type Bool has two distinct self-equivalences, so the identity type Bool = Bool has two distinct elements. Univalence and uniqueness of identity proofs are therefore incompatible.",
+      "statement": "Under univalence, the type \\(\\mathsf{Bool}\\) has two distinct self-equivalences, so the identity type \\(\\mathsf{Bool} = \\mathsf{Bool}\\) has two distinct elements. Univalence and uniqueness of identity proofs are therefore incompatible.",
       "sources": [
         "hott-book"
       ],
@@ -581,7 +538,7 @@
       "status": "established",
       "label": "Cubical canonicity",
       "title": "Every closed natural number in cubical type theory reduces to a numeral",
-      "statement": "Huber proved canonicity for cubical type theory: a closed term of type ℕ is judgmentally equal to a numeral, so univalence does not block computation.",
+      "statement": "Huber proved canonicity for cubical type theory: a closed term of type \\(\\mathbb{N}\\) is judgmentally equal to a numeral, so univalence does not block computation.",
       "sources": [
         "huber2019"
       ]
@@ -626,9 +583,9 @@
       "id": "infinity-toposes",
       "parent": "univalent",
       "status": "established",
-      "label": "Models in all ∞-toposes",
-      "title": "Every (∞,1)-topos models homotopy type theory with strict univalent universes",
-      "statement": "Shulman showed that any Grothendieck (∞,1)-topos is presented by a model category that interprets type theory with a hierarchy of strict univalent universes. HoTT is thus an internal language for a broad class of homotopical settings, not only for spaces.",
+      "label": "Models in all \\(\\infty\\)-toposes",
+      "title": "Every \\((\\infty,1)\\)-topos models homotopy type theory with strict univalent universes",
+      "statement": "Shulman showed that any Grothendieck \\((\\infty,1)\\)-topos is presented by a model category that interprets type theory with a hierarchy of strict univalent universes. HoTT is thus an internal language for a broad class of homotopical settings, not only for spaces.",
       "sources": [
         "shulman2019"
       ],
@@ -661,9 +618,9 @@
       "id": "brunerie-number",
       "parent": "univalent",
       "status": "established",
-      "label": "π₄(S³) in HoTT",
-      "title": "Homotopy type theory proves that π₄(S³) ≅ ℤ/2",
-      "statement": "Brunerie reduced π₄(S³) to a group ℤ/n for a number n defined in type theory and proved by hand that n = ±2. Later work computed a simplified Brunerie number, −2, by running Cubical Agda.",
+      "label": "\\(\\pi_4(S^3)\\) in HoTT",
+      "title": "Homotopy type theory proves that \\(\\pi_4(S^3) \\cong \\mathbb{Z}/2\\)",
+      "statement": "Brunerie reduced \\(\\pi_4(S^3)\\) to a group \\(\\mathbb{Z}/n\\) for a number \\(n\\) defined in type theory and proved by hand that \\(n = \\pm 2\\). Later work computed a simplified Brunerie number, \\(-2\\), by running Cubical Agda.",
       "sources": [
         "brunerie2016",
         "lm2023"
@@ -681,7 +638,7 @@
       "status": "open",
       "label": "Semi-simplicial types",
       "title": "Can semi-simplicial types be defined in book HoTT?",
-      "statement": "A uniform type of n-truncated semi-simplicial types for variable n would let HoTT express higher coherence directly. Every known construction leaves book HoTT, for example by adding a strict outer equality as in two-level type theory.",
+      "statement": "A uniform type of \\(n\\)-truncated semi-simplicial types for variable \\(n\\) would let HoTT express higher coherence directly. Every known construction leaves book HoTT, for example by adding a strict outer equality as in two-level type theory.",
       "sources": [
         "herbelin2015",
         "acks2023"
@@ -760,7 +717,7 @@
       "status": "established",
       "label": "Rank-2 inference",
       "title": "Type inference is decidable at rank 2 and undecidable from rank 3",
-      "statement": "Restricting System F types so that ∀ appears only to the left of at most one arrow gives decidable, principal inference. One more level of nesting makes typability undecidable.",
+      "statement": "Restricting System F types so that \\(\\forall\\) appears only to the left of at most one arrow gives decidable, principal inference. One more level of nesting makes typability undecidable.",
       "sources": [
         "kfoury-wells1994"
       ]
@@ -771,7 +728,7 @@
       "status": "established",
       "label": "Higher-order unification",
       "title": "Higher-order unification is undecidable, even at second order",
-      "statement": "Whether two simply typed terms with free function variables can be made βη-equal by substitution is undecidable: Huet proved it at third order, Goldfarb at second order. Proof assistants rely on semi-decision procedures and heuristics.",
+      "statement": "Whether two simply typed terms with free function variables can be made \\(\\beta\\eta\\)-equal by substitution is undecidable: Huet proved it at third order, Goldfarb at second order. Proof assistants rely on semi-decision procedures and heuristics.",
       "sources": [
         "huet1973",
         "goldfarb1981"
@@ -816,8 +773,8 @@
       "parent": "semantics",
       "status": "established",
       "label": "Friedman completeness",
-      "title": "βη-equality is complete for the full set-theoretic model of simple types",
-      "statement": "Two simply typed terms are βη-equal exactly when they denote the same function in the full type hierarchy over any infinite base set. Equational reasoning in the simply typed λ-calculus is therefore complete for this model.",
+      "title": "\\(\\beta\\eta\\)-equality is complete for the full set-theoretic model of simple types",
+      "statement": "Two simply typed terms are \\(\\beta\\eta\\)-equal exactly when they denote the same function in the full type hierarchy over any infinite base set. Equational reasoning in the simply typed \\(\\lambda\\)-calculus is therefore complete for this model.",
       "sources": [
         "friedman1975"
       ],
@@ -846,7 +803,7 @@
       "status": "established",
       "label": "Types as LCCCs",
       "title": "Extensional dependent type theory is the internal language of locally cartesian closed categories",
-      "statement": "Seely matched extensional MLTT with locally cartesian closed categories: contexts are objects, dependent types are slices, and Σ and Π are adjoints to pullback. With the coherence problem resolved, the correspondence is a biequivalence.",
+      "statement": "Seely matched extensional MLTT with locally cartesian closed categories: contexts are objects, dependent types are slices, and \\(\\Sigma\\) and \\(\\Pi\\) are adjoints to pullback. With the coherence problem resolved, the correspondence is a biequivalence.",
       "sources": [
         "seely1984",
         "hofmann1994",
@@ -992,7 +949,7 @@
       "status": "established",
       "label": "Propositions as sessions",
       "title": "Linear logic propositions are session types, and cut elimination ensures deadlock freedom",
-      "statement": "Intuitionistic and classical linear logic correspond to session-typed π-calculi: propositions are communication protocols, and cut reduction is communication. Well-typed processes are deadlock-free.",
+      "statement": "Intuitionistic and classical linear logic correspond to session-typed \\(\\pi\\)-calculi: propositions are communication protocols, and cut reduction is communication. Well-typed processes are deadlock-free.",
       "sources": [
         "caires-pfenning2010",
         "wadler2012"
@@ -1038,7 +995,7 @@
       "status": "partial",
       "label": "Guarded recursion",
       "title": "Guarded dependent type theory normalizes",
-      "statement": "The later modality ▷ allows productive recursion and coinduction while keeping the logic consistent. Canonicity has been obtained for a stratified guarded type theory that separates the unfolding of fixed points from ordinary computation.",
+      "statement": "The later modality \\(\\triangleright\\) allows productive recursion and coinduction while keeping the logic consistent. Canonicity has been obtained for a stratified guarded type theory that separates the unfolding of fixed points from ordinary computation.",
       "sources": [
         "bizjak2016",
         "gratzer-birkedal2022"
@@ -1149,7 +1106,7 @@
       "status": "established",
       "label": "RustBelt",
       "title": "A formal core of Rust, with key unsafe libraries, is sound",
-      "statement": "λRust, a core calculus modelling Rust's ownership and borrowing, is proved sound in a semantic model in Iris. The proof covers standard library types implemented with unsafe code.",
+      "statement": "\\(\\lambda_{\\mathrm{Rust}}\\), a core calculus modelling Rust's ownership and borrowing, is proved sound in a semantic model in Iris. The proof covers standard library types implemented with unsafe code.",
       "sources": [
         "rustbelt2018"
       ],
@@ -1160,8 +1117,8 @@
       "parent": "languages",
       "status": "established",
       "label": "Gradual guarantee",
-      "title": "The gradually typed λ-calculus satisfies the gradual guarantee",
-      "statement": "Gradual typing mixes static and dynamic checking. The gradual guarantee says that adding or removing type annotations changes behaviour only by failing earlier or later checks. It holds for the gradually typed λ-calculus and has become a criterion for gradual languages.",
+      "title": "The gradually typed \\(\\lambda\\)-calculus satisfies the gradual guarantee",
+      "statement": "Gradual typing mixes static and dynamic checking. The gradual guarantee says that adding or removing type annotations changes behaviour only by failing earlier or later checks. It holds for the gradually typed \\(\\lambda\\)-calculus and has become a criterion for gradual languages.",
       "sources": [
         "siek2015"
       ],
@@ -1219,7 +1176,7 @@
     "statman1979": {
       "authors": "R. Statman",
       "year": 1979,
-      "title": "The typed λ-calculus is not elementary recursive",
+      "title": "The typed \\(\\lambda\\)-calculus is not elementary recursive",
       "url": "https://doi.org/10.1016/0304-3975(79)90007-0"
     },
     "statman1979b": {
@@ -1249,7 +1206,7 @@
     "berger1991": {
       "authors": "U. Berger, H. Schwichtenberg",
       "year": 1991,
-      "title": "An inverse of the evaluation functional for typed λ-calculus",
+      "title": "An inverse of the evaluation functional for typed \\(\\lambda\\)-calculus",
       "url": "https://doi.org/10.1109/LICS.1991.151645"
     },
     "reynolds1974": {
@@ -1351,7 +1308,7 @@
     "kfoury-wells1994": {
       "authors": "A. J. Kfoury, J. B. Wells",
       "year": 1994,
-      "title": "A direct algorithm for type inference in the rank-2 fragment of the second-order λ-calculus",
+      "title": "A direct algorithm for type inference in the rank-2 fragment of the second-order \\(\\lambda\\)-calculus",
       "url": "https://doi.org/10.1145/182409.182456"
     },
     "huet1973": {
@@ -1435,7 +1392,7 @@
     "cockx2014": {
       "authors": "J. Cockx, D. Devriese, F. Piessens",
       "year": 2014,
-      "title": "Pattern matching without K",
+      "title": "Pattern matching without \\(K\\)",
       "url": "https://doi.org/10.1145/2628136.2628139"
     },
     "abel-coquand2020": {
@@ -1501,7 +1458,7 @@
     "shulman2019": {
       "authors": "M. Shulman",
       "year": 2019,
-      "title": "All (∞,1)-toposes have strict univalent universes",
+      "title": "All \\((\\infty,1)\\)-toposes have strict univalent universes",
       "url": "https://arxiv.org/abs/1904.07004"
     },
     "lumsdaine-shulman2020": {
@@ -1519,7 +1476,7 @@
     "lm2023": {
       "authors": "A. Ljungström, A. Mörtberg",
       "year": 2023,
-      "title": "Formalizing π4(S3) ≅ Z/2Z and computing a Brunerie number in Cubical Agda",
+      "title": "Formalizing \\(\\pi_4(S^3) \\cong \\mathbb{Z}/2\\mathbb{Z}\\) and computing a Brunerie number in Cubical Agda",
       "url": "https://doi.org/10.1109/LICS56636.2023.10175833"
     },
     "herbelin2015": {
